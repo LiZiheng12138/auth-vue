@@ -40,7 +40,7 @@ function login(){
     appName: '栗子云音乐',
   redirectUrl: 'http://localhost:8003/',
   clientId: 'demo-client',
-  scope: 'read',
+  scope: 'openid',
   state: 'lzh',
   clientSecret : 'demo-secret'
   }

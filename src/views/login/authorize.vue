@@ -114,10 +114,23 @@ function getUrlParams() {
 
 //判断是否需要登录
 async function checkLogin() {
-  if(!localStorage.getItem('auth_params_enc')) {
-    sessionStorage.removeItem('isLogin');
-    router.push('/login');
-  }
+  // let isLogin = sessionStorage.getItem('isLogin');
+  // // if (isLogin) return;
+  // // 发起授权请求，根据请求结果判断是否要登录
+  // axios.get(`http://localhost:8788/oauth2/authorize?response_type=code&client_id=${state.clientId}&redirect_uri=${state.redirectUrl}&scope=${state.scope}&state=${state.oauthState}`, {
+  //   withCredentials: true
+  // }).then(res => {
+  //   // 假定返回的code为401未登录，需要跳转到登录页
+  //   if (res.data && res.data.code === 401) {
+  //     sessionStorage.removeItem('isLogin');
+  //     router.push('/login');
+  //   } 
+  //   // 其他情况正常进入授权流程（此处可根据实际需要扩展）
+  // }).catch(err => {
+  //   // 如果请求出错，也可以认为未登录，跳转到登录页
+  //   sessionStorage.removeItem('isLogin');
+  //   router.push('/login');
+  // });
 }
 
 
@@ -129,7 +142,7 @@ function handleAuthorize() {
       console.log("参数：", state.clientId, state.clientSecret, state.redirectUrl);
       
      // 使用解密后的参数构建授权URL
-     window.location.href = `http://localhost:8788/oauth2/authorize?response_type=code&client_id=${state.clientId}&redirect_uri=${state.redirectUrl}&scope=${state.scope}&state=${state.oauthState}`
+     window.location.href = `http://localhost:8788/oauth2/authorize?response_type=code&client_id=${state.clientId}&redirect_uri=${state.redirectUrl}&scope=${state.scope}&state=${state.oauthState}`;
     // 否则授权失败逻辑可自定义
   } catch (err) {
     console.error("授权失败", err);

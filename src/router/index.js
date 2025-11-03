@@ -8,7 +8,7 @@ const routerHistory = createWebHashHistory();
 const routes = [
   {
     path: "/",
-    redirect: '/authorize',
+    redirect: '/home',
   },
   {
     path: "/home",

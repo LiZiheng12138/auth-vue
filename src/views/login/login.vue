@@ -158,7 +158,7 @@ import { ElMessage } from "element-plus";
     isPhone: true,
   });
   onMounted(() => {
-    if(!sessionStorage.getItem('isLogin')) {
+    if(sessionStorage.getItem('isLogin')) {
       router.push('/authorize')
     }
   });
