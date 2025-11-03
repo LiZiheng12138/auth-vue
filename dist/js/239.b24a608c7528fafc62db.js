@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkwebpack5vue3=self.webpackChunkwebpack5vue3||[]).push([[239],{7239:function(e,n,u){u.r(n),u.d(n,{default:function(){return a}});var c=u(6252),r={class:"message"};const s={};var a=(0,u(3744).Z)(s,[["render",function(e,n){return(0,c.wg)(),(0,c.iD)("div",r," 消息页面 ")}]])}}]);

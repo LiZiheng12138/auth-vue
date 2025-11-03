@@ -1,0 +1,20 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+}
+
+div {
+    /* 怪异盒子 */
+    box-sizing: border-box;
+}
+
+.icon{
+    width: 20px;
+    height: 20px;
+}
+.icon use{
+    width: 20px;
+    height: 20px;
+}

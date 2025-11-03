@@ -1,0 +1,42 @@
+const path = require("path");
+const { merge } = require("webpack-merge");
+const webpack = require("webpack");
+const HtmlWebpackPlugin = require("html-webpack-plugin");
+const BaseWebpackConfig = require("./webpack.base.conf");
+module.exports = merge(BaseWebpackConfig, {
+  mode: "development",
+  target: process.env.NODE_ENV === "development" ? "web" : "browserslist",
+  output: {
+    path: path.resolve(__dirname, "../dist"),
+    filename: "./js/[name].[chunkhash].js",
+    clean: true // 打包时先清除上次打包文件
+  },
+  target: "web",
+  devServer: {
+    hot: true, //模块的热替换
+    open: true, // 编译结束后自动打开浏览器
+    port: 8003, // 设置本地端口号
+    host: 'localhost', //设置本地url
+    // // 设置代理，用来解决本地开发跨域问题
+    // proxy: {
+    //   "/": {
+    //     target: "http://192.168.3.192:10010",
+    //     changeOrigin: true,
+    //     pathRewrite: { "^/api": "/" }
+    //   }
+    // },
+    // https: true // 设置https
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: "./public/index.html", //用来做模板的html的文件路径
+      filename: "index.html", //生成的html的名字
+      title: "云书", //这个就对应上文的title
+      inject: "body" //打包出来的那个js文件，放置在生成的body标签内
+    }),
+    new webpack.HotModuleReplacementPlugin()
+  ],
+  optimization: {
+    runtimeChunk: "single"
+  }
+});
