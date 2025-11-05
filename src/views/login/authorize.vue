@@ -82,26 +82,42 @@ onMounted(() => {
 // 解析 URL 参数，获取应用名称、重定向url、client_id、scope、state
 function getUrlParams() {
   // 例子：url?params=xxxxx
-  const encStr = route.query.params || localStorage.getItem('auth_params_enc') || '';
+  let encStr = route.query.params;
+  // let encStr1 = 'CxoQIhlmETdYc0BT5qGT5a2i5Lun6Z6g5Li1WF1oElgFVRdeHi02LARuUWtTHjxAXHhJWxFbFFcfIxxAT38HaUNeIEEFCxMSBGUDSBVSTVAcNQE8DyoFaxRLLVwKPxdDL1pSAlY2AkcHalY+Fhk1RVR/RwwXOBRYQANARAsyHzUMbkdrTh4vRA51XE9BWQNLJTUaX1d9EuahhuWsquS7oOmet+S5olR/Rw8ZLQtFCl8Vbg01TGNJJxw+S1NkHAklAFAMVgJOA2tSAE1+HzUJAhxEHiZKHgk9DB8EXQ1ZHT4IN0lgSS9XBSNCERsBFlkfF1AEI0dRGitYIA1TaBAANRcJGWhdEhBKCkcUPUx1STocLU8BaQlEPBFDEAdfFxsjDFMaLEInDUt8AkZgSlhdaAFfDlETQS4yCCwDO0lzGg4jQxR6EFwFSBhPVixGFRMoXDkLBhJaECYNDVNwRVcKSRAbDjIILAM7STQ='
+  // console.log('encStr',encStr) ;
+  // console.log('encStr1',encStr1) ;
+  // console.log('equals', encStr == encStr1);
+  
+    
+  // console.log('解密结果', decryptToObjectWithKey(encStr1));
+
+  if (!encStr) {
+    console.log('sdahfona11111111');
+      encStr = sessionStorage.getItem('auth_params_enc') || '';
+  } else {
+      encStr = decodeURIComponent(encStr); // ✅ URL 解码
+  }
   console.log('encStr',encStr);
 
   
   let decryptedParams = {};
   if (encStr) {
     // 需要保存参数 
-    localStorage.setItem('auth_params_enc', encStr);
+    sessionStorage.setItem('auth_params_enc', encStr);
     try {
       console.log('加密参数::',encStr);
       // Base64解码
-      decryptedParams = decryptToObjectWithKey(encStr);
-      console.log('解密参数::',decryptedParams);
-
+      // decryptedParams = JSON.parse(encStr);
+      let decryptedParams = decryptToObjectWithKey(encStr)
+      console.log('解密结果111111111::',decryptedParams);
       state.appName = decryptedParams.appName || '';
       state.redirectUrl = decryptedParams.redirectUrl || '';
       state.clientSecret = decryptedParams.clientSecret || '';
       state.clientId = decryptedParams.clientId || '';
       state.scope = decryptedParams.scope || '';
-      state.oauthState = decryptedParams.state || '';
+      state.oauthState = encodeURIComponent(JSON.stringify(decryptedParams.state)) || '';
+      console.log(state);
+      
     } catch (e) {
       console.error('参数解析失败:', e);
       //提示参数错误 用el-message

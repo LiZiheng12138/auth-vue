@@ -15,7 +15,7 @@ module.exports = merge(BaseWebpackConfig, {
   devServer: {
     hot: true, //模块的热替换
     open: true, // 编译结束后自动打开浏览器
-    port: 8003, // 设置本地端口号
+    port: 8004, // 设置本地端口号
     host: 'localhost', //设置本地url
     // // 设置代理，用来解决本地开发跨域问题
     // proxy: {
