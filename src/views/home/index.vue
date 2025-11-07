@@ -8,7 +8,7 @@
               :class="{ loading: state.loading }"
               @click="login"
               :disabled="state.loading"
-            >去授权</button>
+            >栗子云账号登录</button>
       <div class="token-info" >
         <div>
           <strong>Access Token:</strong>
@@ -38,15 +38,15 @@
   function login(){
     let testParams = {
       appName: '栗子云音乐',
-      redirectUrl: 'http://localhost:8789/appUser/auth/callback',
+      redirectUrl: 'http://localhost:8789/user/auth/callback',
       clientId: 'demo-client',
       scope: 'openid',
       state: {
       appName: '栗子云音乐',
-      redirectUrl: 'http://localhost:8789/appUser/auth/callback',
+      redirectUrl: 'http://localhost:8789/user/auth/callback',
       clientId: 'demo-client',
       scope: 'openid',
-      state: 'http://localhost:8003/',
+      state: 'http://localhost:8004/',
       clientSecret : 'demo-secret'
     },
       clientSecret : 'demo-secret'
@@ -88,7 +88,7 @@
       const params = new URLSearchParams();
     params.append("grant_type", "authorization_code");
     params.append("code", code);
-    params.append("redirect_uri", "http://localhost:8789/appUser/auth/callback");
+    params.append("redirect_uri", "http://localhost:8789/user/auth/callback");
     params.append("client_id", "demo-client");
     params.append("client_secret", "demo-secret");
     params.append('state',  btoa('http://localhost:8003/'))
@@ -108,12 +108,11 @@
   }
   
   onMounted(() => {
-    // const code = getCodeFromUrl();
-    // if (code) {
-    //   exchangeCodeForToken(code);
-    // }
-    // sessionStorage.getItem()
-    // axios.get()
+    axios.get('http://localhost:8789/appUser/list',{withCredentials: true}).then(res => {
+      console.log(res);
+      
+    })
+
   });
   </script>
   
